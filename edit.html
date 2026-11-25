@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>调研场景配置 · 详情编辑</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 7 12 7-12M8 6h8"></path></svg></span><span class="brandname">VBooking</span><span class="brand-divider"></span><span class="appname">调研配置后台</span></div>
+    <span class="prototype-tag">示例数据</span>
+  </header>
+  <main class="editor-page-main" data-screen-label="调研场景详情编辑">
+    <div class="editor-breadcrumb"><a href="index.html">调研场景配置</a><span>/</span><span id="edit-page-breadcrumb">详情编辑</span></div>
+    <div class="page-heading"><div><h1>调研场景配置</h1><p class="subtitle">配置调研内容、适用终端与语种</p></div><a class="button" href="index.html">返回列表</a></div>
+    <section id="editor-page" aria-label="调研场景编辑表单"></section>
+  </main>
+  <script src="data.js"></script>
+  <script src="editor.js"></script>
+  <script>
+    (() => {
+      const query=new URLSearchParams(location.search);
+      const isNew=query.get('mode')==='new';
+      const sceneId=isNew?null:query.has('id')?Number(query.get('id')):1;
+      document.getElementById('edit-page-breadcrumb').textContent=isNew?'新增调研场景':'详情编辑';
+      SurveyEditor.mount('#editor-page',{sceneId,onSaved:row=>{try{sessionStorage.setItem('survey-list-focus-id',String(row.id));}catch(_){}location.href='index.html';},onCancel:()=>location.href='index.html'});
+    })();
+  </script>
+</body>
+</html>
