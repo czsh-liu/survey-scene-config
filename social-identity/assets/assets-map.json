@@ -1,0 +1,140 @@
+{
+  "source": "work/social-identity/registration-original.png",
+  "source_actual_format": "JPEG",
+  "source_size_px": [
+    3840,
+    1984
+  ],
+  "method": "原截图矩形裁剪，保留原始颜色与背景；未重绘、未去背、未缩放。",
+  "logo_background_rgb": [
+    13,
+    28,
+    51
+  ],
+  "avatar_background_rgb": [
+    255,
+    255,
+    255
+  ],
+  "assets": [
+    {
+      "file": "logo.png",
+      "label": "vBooking 标识",
+      "source_box_xyxy": [
+        56,
+        201,
+        298,
+        254
+      ],
+      "size_px": [
+        242,
+        53
+      ],
+      "identities": []
+    },
+    {
+      "file": "tour-op.png",
+      "label": "度假商家客服头像",
+      "source_box_xyxy": [
+        467,
+        447,
+        555,
+        535
+      ],
+      "size_px": [
+        88,
+        88
+      ],
+      "identities": [
+        "度假商家客服",
+        "司导商家子账号"
+      ]
+    },
+    {
+      "file": "act-op.png",
+      "label": "门票活动商家顾问头像",
+      "source_box_xyxy": [
+        1026,
+        447,
+        1114,
+        535
+      ],
+      "size_px": [
+        88,
+        88
+      ],
+      "identities": [
+        "门票活动商家顾问"
+      ]
+    },
+    {
+      "file": "customtravel.png",
+      "label": "定制师头像",
+      "source_box_xyxy": [
+        1584,
+        449,
+        1672,
+        537
+      ],
+      "size_px": [
+        88,
+        88
+      ],
+      "identities": [
+        "定制师",
+        "司导商家主理人"
+      ]
+    },
+    {
+      "file": "manager.png",
+      "label": "行中管家头像",
+      "source_box_xyxy": [
+        2143,
+        449,
+        2231,
+        537
+      ],
+      "size_px": [
+        88,
+        88
+      ],
+      "identities": [
+        "行中管家"
+      ]
+    },
+    {
+      "file": "shopping.png",
+      "label": "在线购商家头像",
+      "source_box_xyxy": [
+        2702,
+        448,
+        2790,
+        536
+      ],
+      "size_px": [
+        88,
+        88
+      ],
+      "identities": [
+        "在线购商家"
+      ]
+    },
+    {
+      "file": "visa-consultant.png",
+      "label": "签证商家顾问头像",
+      "source_box_xyxy": [
+        467,
+        756,
+        555,
+        844
+      ],
+      "size_px": [
+        88,
+        88
+      ],
+      "identities": [
+        "签证商家顾问"
+      ]
+    }
+  ]
+}
