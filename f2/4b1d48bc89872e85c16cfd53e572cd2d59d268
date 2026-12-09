@@ -1,0 +1,25 @@
+announcement-targeting/README.md
+  s_e3ff9d7becc632::t_4e6b412031903a 1-58
+announcement-targeting/app.js
+  s_e3ff9d7becc632::t_7ad57798965234 1-179
+announcement-targeting/index.html
+  s_e3ff9d7becc632::t_30ccb58d685592 1-120
+announcement-targeting/公告配置交互原型.html
+  s_e3ff9d7becc632::t_afaea4ca4703e4 1-625
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "f24b1d48bc89872e85c16cfd53e572cd2d59d268",
+  "prompts": {},
+  "sessions": {
+    "s_e3ff9d7becc632": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2594c-ff69-7163-87c8-65b86a172b1f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "czsh-liu <105660587+czsh-liu@users.noreply.github.com>"
+    }
+  }
+}
