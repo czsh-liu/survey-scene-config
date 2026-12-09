@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>新增公告 · 景点玩乐定向配置原型</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <aside class="sidebar" aria-label="平台导航">
+    <div class="brand"><strong>Vacation-OS</strong><span>携程旅游运营系统</span></div>
+    <nav id="platform-nav"></nav><div class="sidebar-foot">‹</div>
+  </aside>
+  <header class="topbar"><span>建议反馈</span><span>返回首页</span><span>快速切换</span><span>🇨🇳 中⌄</span><i></i><span>◎ DEMO001⌄</span></header>
+  <main>
+    <div class="demo-bar" aria-label="原型演示工具">
+      <span class="demo-badge">交互原型</span><span class="demo-note">虚构数据 · 浏览器模拟保存</span>
+      <div class="demo-tools">
+        <button id="scenario">进入景玩配置</button><button id="filled-scenario">加载已选示例</button>
+        <button id="inspect">模拟商家匹配</button><button id="saved-data">查看保存数据</button><button id="guide">交互说明</button><button id="reset">重置</button>
+      </div>
+    </div>
+    <div class="breadcrumb">首页 <span>›</span> 公告管理</div>
+    <div class="page-title"><h1>新增公告</h1><div>状态：<span class="status-dot"></span><span id="status-text">未提交</span></div></div>
+    <form id="announcement-form" novalidate>
+      <section class="card">
+        <h2>公告属性</h2>
+        <div class="form-body">
+          <div class="form-row" data-field="dates">
+            <label class="field-label" for="start-date"><b>*</b>公告有效期：</label>
+            <div class="field"><div class="date-range"><input id="start-date" aria-label="开始日期" type="date"><span>→</span><input id="end-date" aria-label="结束日期" type="date"></div><div class="error" id="dates-error"></div></div>
+          </div>
+          <div class="form-row" data-field="audience">
+            <label class="field-label" for="audience"><b>*</b>公告受众选择 <span class="hint-icon" title="选择公告需要展示的供应商范围">?</span>：</label>
+            <div class="field"><select id="audience"><option value="all">下发至全部供应商</option><option value="ids">指定供应商ID</option><option value="type">指定类型</option><option value="staff">携程内部员工</option><option value="distributor">piaovip分销商</option></select></div>
+          </div>
+          <div class="form-row" id="supplier-ids-row" hidden>
+            <label class="field-label" for="supplier-ids"><b>*</b>供应商ID：</label><div class="field"><textarea id="supplier-ids" rows="2" placeholder="输入供应商ID，多个ID用逗号分隔"></textarea><div class="error" id="ids-error"></div></div>
+          </div>
+          <div id="type-fields" hidden>
+            <div class="form-row" data-field="business">
+              <div class="field-label"><b>*</b>受众业务线：</div><div class="field wide"><div id="businesses" class="check-group"></div><div class="error" id="business-error"></div></div>
+            </div>
+            <div class="form-row" data-field="identity">
+              <div class="field-label"><b>*</b>供应商身份：</div><div class="field wide"><div id="identities" class="check-group"></div><div class="error" id="identity-error"></div></div>
+            </div>
+          </div>
+          <div id="targeting-fields" hidden>
+            <div class="form-row targeting-row">
+              <label class="field-label" for="category-trigger">按品类推送：</label>
+              <div class="field">
+                <div class="picker" id="category-picker">
+                  <button type="button" class="picker-trigger" id="category-trigger" aria-expanded="false" aria-controls="category-panel"><span class="placeholder">请选择商品品类（可多选）</span><span class="chevron">⌄</span></button>
+                  <div class="selected-tags" id="category-tags"></div>
+                  <div class="picker-panel" id="category-panel" hidden>
+                    <div class="panel-head"><span>商品品类</span><button type="button" data-clear="category">清空</button></div>
+                    <input class="panel-search" id="category-search" placeholder="搜索一级 / 二级品类" aria-label="搜索商品品类">
+                    <div id="category-columns" class="tree-columns category-columns"></div>
+                    <div class="panel-foot">勾选一级全选二级，支持取消部分二级。<button type="button" data-close="category">完成</button></div>
+                  </div>
+                </div>
+                <p class="helper">仅向有对应品类商品的商家推送；不选则不限商品品类。</p>
+              </div>
+            </div>
+            <div class="form-row targeting-row">
+              <label class="field-label" for="destination-trigger">按目的地推送：</label>
+              <div class="field">
+                <div class="picker" id="destination-picker">
+                  <button type="button" class="picker-trigger" id="destination-trigger" aria-expanded="false" aria-controls="destination-panel"><span class="placeholder">请选择商品目的地（可多选）</span><span class="chevron">⌄</span></button>
+                  <div class="selected-tags" id="destination-tags"></div>
+                  <div class="picker-panel" id="destination-panel" hidden>
+                    <div class="panel-head"><span>商品目的地</span><button type="button" data-clear="destination">清空</button></div>
+                    <input class="panel-search" id="destination-search" placeholder="搜索洲 / 国家 / 省份" aria-label="搜索商品目的地">
+                    <div id="destination-columns" class="tree-columns destination-columns"></div>
+                    <div class="panel-foot">仅中国大陆展开省份；父级可单独勾选。<button type="button" data-close="destination">完成</button></div>
+                  </div>
+                </div>
+                <p class="helper">仅向有对应目的地商品的商家推送；不选则不限商品目的地。</p>
+              </div>
+            </div>
+            <div class="form-row targeting-row">
+              <label class="field-label" for="poi-search">按POI推送：</label>
+              <div class="field">
+                <div class="picker" id="poi-picker">
+                  <div class="poi-input"><span>⌕</span><input id="poi-search" placeholder="输入POI名称、地区或ID搜索" autocomplete="off" aria-expanded="false" aria-controls="poi-panel"><button type="button" id="poi-clear-query" aria-label="清空搜索词" hidden>×</button></div>
+                  <div class="selected-tags" id="poi-tags"></div>
+                  <div class="picker-panel" id="poi-panel" hidden>
+                    <div class="panel-head"><span id="poi-result-label">搜索POI</span><button type="button" data-clear="poi">清空已选</button></div>
+                    <div id="poi-results" aria-live="polite"></div>
+                    <div class="panel-foot"><span id="poi-count">已选 0 个POI</span><button type="button" data-close="poi">完成</button></div>
+                  </div>
+                </div>
+                <p class="helper">不选表示不限POI；输入关键词搜索后勾选，支持选择多个POI。</p>
+              </div>
+            </div>
+            <div class="form-row summary-row"><div></div><div class="field"><div class="target-summary"><span class="info-icon">i</span><div><strong id="target-summary-title">当前不限制品类、目的地和POI</strong><div id="target-summary-detail">公告向所选业务线及供应商身份的商家展示。</div></div></div></div></div>
+          </div>
+          <div class="form-row"><div class="field-label"><b>*</b>是否必读：</div><div class="field radio-group"><label><input type="radio" name="mustRead" value="yes">是</label><label><input type="radio" name="mustRead" value="no" checked>否</label></div></div>
+          <div class="form-row"><label class="field-label" for="tag">标签：</label><div class="field"><select id="tag"><option value="">请选择</option><option>平台通知</option><option>业务规则</option><option>产品更新</option></select></div></div>
+          <div class="form-row"><div class="field-label"><b>*</b>是否同步展示在商服大厅：</div><div class="field radio-group disabled"><label><input type="radio" name="syncHall" disabled>是</label><label><input type="radio" name="syncHall" checked disabled>否</label></div></div>
+        </div>
+      </section>
+      <section class="card content-card">
+        <h2>公告内容</h2>
+        <div class="language-tabs"><span>🇨🇳 zh-CN</span></div>
+        <div class="locale-notice"><span class="info-icon">i</span>当前公告仅配置中文（zh-CN）版本，将仅向中文语种用户展示；如需向其他语种用户展示，请新增对应语种版本（locale）。</div>
+        <div class="form-body">
+          <div class="form-row" data-field="title"><label class="field-label" for="title"><b>*</b>标题：</label><div class="field"><input id="title" maxlength="100" placeholder="请输入公告标题"><div class="error" id="title-error"></div></div></div>
+          <div class="form-row" data-field="body"><label class="field-label" for="body"><b>*</b>正文：</label><div class="field"><div class="editor-toolbar"><span>HTML</span><span>↶</span><span>↷</span><b>B</b><i>I</i><u>U</u><span>A</span><span>≡</span><span>☷</span><span>🔗</span><span class="toolbar-select">段落⌄</span><span class="toolbar-select">微软雅黑⌄</span><span class="toolbar-select">14px⌄</span></div><textarea id="body" rows="9" placeholder="请输入公告正文"></textarea><div class="error" id="body-error"></div></div></div>
+          <div class="form-row"><div class="field-label">上传文件：</div><div class="field"><label class="upload-button" for="attachment">上传文件</label><input type="file" id="attachment" hidden accept=".doc,.docx,.xls,.xlsx,.pdf"><span class="helper inline">支持 .doc .xls .pdf等；单个文件大小不超过10MB</span><div id="attachment-name" class="helper"></div></div></div>
+        </div>
+      </section>
+      <footer class="actionbar"><span class="local-save-note" id="local-save-note"></span><button type="button" class="text-button" id="cancel">取消</button><button type="button" id="preview">预览</button><button type="button" id="app-preview">App预览</button><button type="button" id="save">保存</button><button type="button" class="primary" id="submit">保存并提交</button></footer>
+    </form>
+  </main>
+  <div class="floating-tools"><span>◷</span>事件<span>◷</span>咨询<span>☰</span></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="modal"><div class="modal-head"><h3 id="modal-title"></h3><button id="modal-close" aria-label="关闭">×</button></div><div id="modal-content" class="modal-content"></div><div id="modal-actions" class="modal-actions"></div></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>新增公告 · 景点玩乐定向配置原型</title>
+  <style>
+:root{--blue:#3459d6;--text:#263450;--muted:#919baa;--border:#d9dee7;--nav:#0e1c33;--label:246px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif;color:var(--text);font-size:13px;background:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;min-width:1040px}button,input,textarea,select{font:inherit}button{cursor:pointer}input,textarea,select{outline:none}input[type=checkbox],input[type=radio]{accent-color:var(--blue);width:14px;height:14px;flex-shrink:0;cursor:pointer;margin:0}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #648cff;outline-offset:2px}[hidden]{display:none!important}
+.sidebar{width:128px;position:fixed;inset:0 auto 0 0;background:var(--nav);color:#9da9bc;z-index:15;display:flex;flex-direction:column}.brand{padding:12px 10px 13px;color:white}.brand strong{font-size:19px;font-style:italic;letter-spacing:-.8px;white-space:nowrap}.brand span{display:block;font-size:9px;letter-spacing:2px;margin-top:4px;white-space:nowrap}.sidebar nav{overflow:auto;scrollbar-width:none;flex:1}.nav-item{padding:12px 10px;display:flex;gap:8px;align-items:center;font-size:11px;line-height:16px}.nav-item .nav-icon{width:12px;flex-shrink:0;opacity:.8}.nav-item .nav-arrow{margin-left:auto;font-size:12px}.sidebar-foot{height:32px;border-top:1px solid #26334a;text-align:center;padding:5px}
+.topbar{height:32px;position:relative;margin-left:128px;background:white;display:flex;justify-content:flex-end;align-items:center;gap:18px;padding:0 18px;font-size:10px;box-shadow:0 1px 4px #00000015}.topbar i{height:12px;border-left:1px solid var(--border)}main{margin-left:128px;padding-bottom:76px}.demo-bar{background:#edf2fc;border-bottom:1px solid #d8e3fa;display:flex;align-items:center;gap:12px;min-height:36px;padding:6px 20px;color:#677791;font-size:11px}.demo-badge{font-size:10px;border-radius:3px;padding:2px 6px;color:#3458ad;border:1px solid #c0d1f5;background:white}.demo-tools{display:flex;gap:14px;margin-left:auto}.demo-tools button{background:none;border:0;padding:0;font-size:11px;color:#3e5c94}.demo-tools button:hover{text-decoration:underline}.breadcrumb{padding:14px 20px 8px;color:#68758d;font-size:11px;background:white}.breadcrumb span{margin:0 9px;color:#c4c9d2}.page-title{background:white;display:flex;align-items:center;justify-content:space-between;padding:10px 20px 18px;height:52px}.page-title h1{font-size:15px;font-weight:500;margin:0}.page-title>div{font-size:12px}.status-dot{width:5px;height:5px;background:#62718d;border-radius:50%;display:inline-block;margin:0 4px 2px}
+.card{background:white;border-radius:5px;margin:14px 16px 0}.card h2{font-size:13px;font-weight:500;margin:0;padding:15px 20px;border-bottom:1px solid #f0f1f4}.form-body{padding:20px 36px 4px}.form-row{display:grid;grid-template-columns:var(--label) minmax(0,660px);gap:12px;margin-bottom:22px;align-items:start}.field-label{text-align:right;font-size:12px;line-height:32px;color:#28344a;white-space:nowrap}.field-label b{font-weight:400;color:#ee6463;margin-right:4px}.field{min-width:0}.field.wide{max-width:880px;width:calc(100% + 90px)}input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{border:1px solid var(--border);border-radius:2px;color:#53627c;background:white;width:100%;padding:7px 10px;min-height:32px}input::placeholder,textarea::placeholder{color:#b3bac7}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23a5afc0'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}.date-range{display:flex;align-items:center;border:1px solid var(--border);border-radius:2px;color:#bcc3cf}.date-range input{border:0!important;width:49%!important;min-width:0}.date-range>span{width:25px;text-align:center}.date-range input::-webkit-calendar-picker-indicator{opacity:.45}.hint-icon{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border:1px solid #95a1b2;border-radius:50%;font-size:9px;color:#8e9aaa}.check-group{display:flex;gap:9px 13px;flex-wrap:wrap;padding-top:7px}.check-group label,.radio-group label{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#5c687d;cursor:pointer}.radio-group{display:flex;align-items:center;gap:18px;padding-top:9px}.disabled{opacity:.4}.disabled label{cursor:default}.error{font-size:11px;color:#dc4d4d;padding-top:5px}.error:empty{display:none}.invalid{border-color:#e76666!important}.helper{font-size:11px;color:#929db0;line-height:1.6;margin:6px 0 0}.inline{margin-left:10px}.targeting-row{margin-bottom:20px}.picker{position:relative}.picker-trigger{width:100%;min-height:32px;border:1px solid var(--border);background:white;border-radius:2px;display:flex;align-items:center;justify-content:space-between;padding:7px 10px;text-align:left;color:#596a83}.picker-trigger:hover,.poi-input:hover{border-color:#8fa9f3}.picker-trigger[aria-expanded=true],.poi-input:focus-within{border-color:#6c8bed;box-shadow:0 0 0 2px #3459d610}.placeholder{color:#aeb7c7;font-size:12px}.chevron{color:#a5b0c2}.selected-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.selected-tags:empty{display:none}.selected-tag{border:1px solid #dbe5fc;background:#f1f5ff;border-radius:2px;color:#5672a4;display:inline-flex;align-items:center;gap:7px;padding:4px 7px;font-size:11px;line-height:16px}.selected-tag button{border:0;background:none;color:#8b9db9;padding:0;line-height:16px;font-size:14px}.picker-panel{position:absolute;z-index:12;top:36px;left:0;width:100%;border:1px solid #d8e0ee;border-radius:3px;background:white;box-shadow:0 6px 18px #263a631c}.picker-panel.upward{top:auto;bottom:calc(100% + 5px)}.panel-head{height:35px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #edf0f6;padding:0 12px;font-size:12px;color:#63718b}.panel-head button,.panel-foot button{border:0;background:none;color:var(--blue);font-size:11px;padding:4px}.panel-search{margin:8px 10px;width:calc(100% - 20px)!important;min-height:29px!important;font-size:11px}.tree-columns{display:flex;height:214px;border-top:1px solid #f1f3f7}.tree-column{flex:1;min-width:0;border-right:1px solid #edf0f6;overflow:auto;padding:4px}.tree-column:last-child{border-right:0}.column-title{font-size:10px;color:#a1adbf;padding:5px 8px 8px}.tree-item{display:flex;align-items:center;gap:7px;min-height:32px;padding:6px 8px;border-radius:2px;font-size:12px}.tree-item.active{background:#eef3ff}.tree-item:hover{background:#f4f6fa}.tree-item button{border:0;background:transparent;text-align:left;flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;padding:0;font-size:12px;color:#53637d;line-height:19px}.tree-item .tree-arrow{color:#8190ab;margin-left:4px}.tree-placeholder{font-size:11px;color:#b0bbcc;padding:26px 12px;text-align:center}.tree-search-results{width:100%;overflow:auto;padding:7px}.search-path{font-size:10px;display:block;color:#9ba7bb;margin-top:3px}.panel-foot{height:36px;border-top:1px solid #edf0f6;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:10px;color:#9ba6b8}.poi-input{border:1px solid var(--border);border-radius:2px;display:flex;align-items:center;padding:0 10px;gap:8px;color:#a4b0c5;min-height:32px}.poi-input input{border:0!important;padding:7px 0!important;min-width:0;box-shadow:none;outline:none}.poi-input>button{border:0;background:none;padding:0;color:#96a6bd;font-size:16px}.poi-result{display:flex;align-items:center;gap:10px;padding:12px 15px;cursor:pointer;border-bottom:1px solid #f0f3f7}.poi-result:last-child{border-bottom:0}.poi-result:hover{background:#f7f9ff}.poi-result strong{font-size:12px;font-weight:400;color:#4c5e7a;display:block}.poi-result small{font-size:10px;color:#98a6ba;display:block;margin-top:5px}#poi-results{max-height:275px;overflow:auto}.empty-state{padding:33px 16px;text-align:center;color:#a0adc1;font-size:12px;line-height:1.8}.empty-state button{color:var(--blue);border:0;background:none;margin-top:8px}.loading-dot{width:15px;height:15px;border:2px solid #dce5fa;border-top-color:var(--blue);display:inline-block;vertical-align:middle;border-radius:50%;margin-right:8px;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.target-summary{background:#f4f7ff;border:1px solid #e6edff;border-radius:3px;display:flex;gap:9px;padding:9px 11px;font-size:11px;color:#6d809f;line-height:1.7}.target-summary strong{font-weight:400;color:#5470a2}.info-icon{display:inline-flex;justify-content:center;align-items:center;width:14px;height:14px;background:var(--blue);border-radius:50%;color:white;font-size:10px;flex-shrink:0;margin-top:2px}.summary-row{margin-bottom:25px}.language-tabs{margin:15px 20px 0;border-bottom:1px solid #edf0f6}.language-tabs span{border:1px solid #edf0f6;border-bottom:2px solid white;display:inline-block;padding:11px 15px;color:var(--blue);font-weight:600;margin-bottom:-1px}.locale-notice{margin:16px 24px 0;background:#eef2fc;border-radius:3px;padding:11px 12px;color:#73819a;font-size:11px;display:flex;gap:8px;line-height:1.7}.content-card .form-row{grid-template-columns:var(--label) minmax(0,760px)}.editor-toolbar{border:1px solid var(--border);display:flex;align-items:center;gap:14px;color:#939ba5;padding:8px 10px;flex-wrap:wrap;min-height:38px;font-size:12px}.editor-toolbar span:first-child{font-size:8px}.toolbar-select{border:1px solid #d9dee7;padding:2px 5px;font-size:10px}.editor-toolbar+textarea{border-top:0;border-radius:0;resize:vertical;color:#52627c;min-height:180px}.upload-button{display:inline-block;border:1px solid #d8dfe9;border-radius:2px;padding:6px 12px;cursor:pointer;font-size:11px;color:#647797}
+.actionbar{position:fixed;bottom:0;left:128px;right:0;height:53px;background:white;border-top:1px solid #e9edf2;z-index:14;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:0 18px;box-shadow:0 -2px 6px #00000003}.actionbar button,.modal-actions button{border:1px solid #4161d5;background:white;color:var(--blue);border-radius:2px;font-size:12px;min-height:31px;padding:5px 16px}.actionbar .text-button{border:0;padding:5px 10px}.actionbar .primary,.modal-actions .primary{background:var(--blue);color:white}.actionbar button:hover,.modal-actions button:hover{filter:brightness(.96)}.local-save-note{margin-right:auto;font-size:10px;color:#97a4b8}.floating-tools{position:fixed;right:0;bottom:95px;background:#15243d;z-index:10;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:6px 0 0 6px;color:#8d9ab1;font-size:9px;box-shadow:0 5px 12px #00000022}.floating-tools>span{font-size:15px}.toast{position:fixed;top:95px;left:55%;transform:translateX(-50%);padding:12px 18px;border:1px solid #e5e9ef;border-radius:5px;box-shadow:0 5px 24px #22385d26;background:white;color:#547556;z-index:100;font-size:12px}
+dialog{border:0;border-radius:5px;padding:0;max-width:calc(100vw - 48px);width:700px;max-height:85vh;box-shadow:0 20px 80px #0f1d3e44;color:var(--text)}dialog::backdrop{background:#14213b60}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #edf0f4}.modal-head h3{font-size:15px;font-weight:500;margin:0}.modal-head>button{border:0;background:none;font-size:23px;color:#8b99ad;padding:0 3px}.modal-content{padding:20px;overflow:auto;max-height:calc(85vh - 125px);font-size:12px;line-height:1.8}.modal-actions{display:flex;justify-content:flex-end;gap:10px;padding:12px 20px;border-top:1px solid #edf0f4}.modal-content p:first-child{margin-top:0}.modal-content pre{font-size:11px;white-space:pre-wrap;word-break:break-word;background:#f5f7fb;border:1px solid #e6edf5;border-radius:4px;padding:12px;line-height:1.6}.modal-content .note-box{padding:10px 12px;background:#f2f6ff;color:#6781a7;margin-bottom:15px;border-radius:3px}.preview-article h2{font-size:20px;text-align:center;margin:8px 0 15px}.preview-meta{text-align:center;color:#9ba7b9;font-size:10px;border-bottom:1px solid #edf1f6;padding-bottom:15px}.preview-body{padding:16px 8px;color:#54637a;white-space:pre-wrap}.phone-frame{width:318px;min-height:470px;margin:auto;border:6px solid #223047;border-radius:28px;padding:15px 13px 22px;background:#fafbfe}.phone-top{text-align:center;border-bottom:1px solid #e8edf5;padding:6px 0 14px;color:#71829f;font-size:11px}.phone-frame .preview-article h2{font-size:17px}.phone-frame .preview-body{font-size:12px}.merchant-select{margin-bottom:12px}.merchant-card{border:1px solid #e2e8f2;padding:12px;border-radius:3px;margin:12px 0}.merchant-result{font-size:15px;font-weight:500;margin:15px 0 10px}.pass{color:#388766}.fail{color:#d86767}.match-row{border-bottom:1px solid #edf1f6;padding:8px 0;font-size:11px}.match-row>span{display:inline-block;width:18px}.product-line{font-size:10px;color:#92a0b6;margin-top:5px}.guide-table{width:100%;border-collapse:collapse;font-size:11px}.guide-table th,.guide-table td{border:1px solid #e3e9f2;padding:8px;text-align:left;vertical-align:top}.guide-table th{background:#f5f7fb;font-weight:500}.guide-section{font-size:13px;color:#536d98;margin:18px 0 8px}
+@media(min-width:1560px){:root{--label:290px}.form-row{grid-template-columns:var(--label) minmax(0,760px)}.field.wide{width:calc(100% + 140px)}.content-card .form-row{grid-template-columns:var(--label) minmax(0,900px)}}
+@media(max-width:1180px){:root{--label:206px}.form-body{padding-left:20px;padding-right:20px}.field.wide{width:100%}.demo-note{display:none}.demo-tools{gap:12px}.form-row{grid-template-columns:var(--label) minmax(0,610px)}.content-card .form-row{grid-template-columns:var(--label) minmax(0,680px)}}
+
+</style>
+</head>
+<body>
+  <aside class="sidebar" aria-label="平台导航">
+    <div class="brand"><strong>Vacation-OS</strong><span>携程旅游运营系统</span></div>
+    <nav id="platform-nav"></nav><div class="sidebar-foot">‹</div>
+  </aside>
+  <header class="topbar"><span>建议反馈</span><span>返回首页</span><span>快速切换</span><span>🇨🇳 中⌄</span><i></i><span>◎ DEMO001⌄</span></header>
+  <main>
+    <div class="demo-bar" aria-label="原型演示工具">
+      <span class="demo-badge">交互原型</span><span class="demo-note">虚构数据 · 浏览器模拟保存</span>
+      <div class="demo-tools">
+        <button id="scenario">进入景玩配置</button><button id="filled-scenario">加载已选示例</button>
+        <button id="inspect">模拟商家匹配</button><button id="saved-data">查看保存数据</button><button id="guide">交互说明</button><button id="reset">重置</button>
+      </div>
+    </div>
+    <div class="breadcrumb">首页 <span>›</span> 公告管理</div>
+    <div class="page-title"><h1>新增公告</h1><div>状态：<span class="status-dot"></span><span id="status-text">未提交</span></div></div>
+    <form id="announcement-form" novalidate>
+      <section class="card">
+        <h2>公告属性</h2>
+        <div class="form-body">
+          <div class="form-row" data-field="dates">
+            <label class="field-label" for="start-date"><b>*</b>公告有效期：</label>
+            <div class="field"><div class="date-range"><input id="start-date" aria-label="开始日期" type="date"><span>→</span><input id="end-date" aria-label="结束日期" type="date"></div><div class="error" id="dates-error"></div></div>
+          </div>
+          <div class="form-row" data-field="audience">
+            <label class="field-label" for="audience"><b>*</b>公告受众选择 <span class="hint-icon" title="选择公告需要展示的供应商范围">?</span>：</label>
+            <div class="field"><select id="audience"><option value="all">下发至全部供应商</option><option value="ids">指定供应商ID</option><option value="type">指定类型</option><option value="staff">携程内部员工</option><option value="distributor">piaovip分销商</option></select></div>
+          </div>
+          <div class="form-row" id="supplier-ids-row" hidden>
+            <label class="field-label" for="supplier-ids"><b>*</b>供应商ID：</label><div class="field"><textarea id="supplier-ids" rows="2" placeholder="输入供应商ID，多个ID用逗号分隔"></textarea><div class="error" id="ids-error"></div></div>
+          </div>
+          <div id="type-fields" hidden>
+            <div class="form-row" data-field="business">
+              <div class="field-label"><b>*</b>受众业务线：</div><div class="field wide"><div id="businesses" class="check-group"></div><div class="error" id="business-error"></div></div>
+            </div>
+            <div class="form-row" data-field="identity">
+              <div class="field-label"><b>*</b>供应商身份：</div><div class="field wide"><div id="identities" class="check-group"></div><div class="error" id="identity-error"></div></div>
+            </div>
+          </div>
+          <div id="targeting-fields" hidden>
+            <div class="form-row targeting-row">
+              <label class="field-label" for="category-trigger">按品类推送：</label>
+              <div class="field">
+                <div class="picker" id="category-picker">
+                  <button type="button" class="picker-trigger" id="category-trigger" aria-expanded="false" aria-controls="category-panel"><span class="placeholder">请选择商品品类（可多选）</span><span class="chevron">⌄</span></button>
+                  <div class="selected-tags" id="category-tags"></div>
+                  <div class="picker-panel" id="category-panel" hidden>
+                    <div class="panel-head"><span>商品品类</span><button type="button" data-clear="category">清空</button></div>
+                    <input class="panel-search" id="category-search" placeholder="搜索一级 / 二级品类" aria-label="搜索商品品类">
+                    <div id="category-columns" class="tree-columns category-columns"></div>
+                    <div class="panel-foot">勾选一级全选二级，支持取消部分二级。<button type="button" data-close="category">完成</button></div>
+                  </div>
+                </div>
+                <p class="helper">仅向有对应品类商品的商家推送；不选则不限商品品类。</p>
+              </div>
+            </div>
+            <div class="form-row targeting-row">
+              <label class="field-label" for="destination-trigger">按目的地推送：</label>
+              <div class="field">
+                <div class="picker" id="destination-picker">
+                  <button type="button" class="picker-trigger" id="destination-trigger" aria-expanded="false" aria-controls="destination-panel"><span class="placeholder">请选择商品目的地（可多选）</span><span class="chevron">⌄</span></button>
+                  <div class="selected-tags" id="destination-tags"></div>
+                  <div class="picker-panel" id="destination-panel" hidden>
+                    <div class="panel-head"><span>商品目的地</span><button type="button" data-clear="destination">清空</button></div>
+                    <input class="panel-search" id="destination-search" placeholder="搜索洲 / 国家 / 省份" aria-label="搜索商品目的地">
+                    <div id="destination-columns" class="tree-columns destination-columns"></div>
+                    <div class="panel-foot">仅中国大陆展开省份；父级可单独勾选。<button type="button" data-close="destination">完成</button></div>
+                  </div>
+                </div>
+                <p class="helper">仅向有对应目的地商品的商家推送；不选则不限商品目的地。</p>
+              </div>
+            </div>
+            <div class="form-row targeting-row">
+              <label class="field-label" for="poi-search">按POI推送：</label>
+              <div class="field">
+                <div class="picker" id="poi-picker">
+                  <div class="poi-input"><span>⌕</span><input id="poi-search" placeholder="输入POI名称、地区或ID搜索" autocomplete="off" aria-expanded="false" aria-controls="poi-panel"><button type="button" id="poi-clear-query" aria-label="清空搜索词" hidden>×</button></div>
+                  <div class="selected-tags" id="poi-tags"></div>
+                  <div class="picker-panel" id="poi-panel" hidden>
+                    <div class="panel-head"><span id="poi-result-label">搜索POI</span><button type="button" data-clear="poi">清空已选</button></div>
+                    <div id="poi-results" aria-live="polite"></div>
+                    <div class="panel-foot"><span id="poi-count">已选 0 个POI</span><button type="button" data-close="poi">完成</button></div>
+                  </div>
+                </div>
+                <p class="helper">不选表示不限POI；输入关键词搜索后勾选，支持选择多个POI。</p>
+              </div>
+            </div>
+            <div class="form-row summary-row"><div></div><div class="field"><div class="target-summary"><span class="info-icon">i</span><div><strong id="target-summary-title">当前不限制品类、目的地和POI</strong><div id="target-summary-detail">公告向所选业务线及供应商身份的商家展示。</div></div></div></div></div>
+          </div>
+          <div class="form-row"><div class="field-label"><b>*</b>是否必读：</div><div class="field radio-group"><label><input type="radio" name="mustRead" value="yes">是</label><label><input type="radio" name="mustRead" value="no" checked>否</label></div></div>
+          <div class="form-row"><label class="field-label" for="tag">标签：</label><div class="field"><select id="tag"><option value="">请选择</option><option>平台通知</option><option>业务规则</option><option>产品更新</option></select></div></div>
+          <div class="form-row"><div class="field-label"><b>*</b>是否同步展示在商服大厅：</div><div class="field radio-group disabled"><label><input type="radio" name="syncHall" disabled>是</label><label><input type="radio" name="syncHall" checked disabled>否</label></div></div>
+        </div>
+      </section>
+      <section class="card content-card">
+        <h2>公告内容</h2>
+        <div class="language-tabs"><span>🇨🇳 zh-CN</span></div>
+        <div class="locale-notice"><span class="info-icon">i</span>当前公告仅配置中文（zh-CN）版本，将仅向中文语种用户展示；如需向其他语种用户展示，请新增对应语种版本（locale）。</div>
+        <div class="form-body">
+          <div class="form-row" data-field="title"><label class="field-label" for="title"><b>*</b>标题：</label><div class="field"><input id="title" maxlength="100" placeholder="请输入公告标题"><div class="error" id="title-error"></div></div></div>
+          <div class="form-row" data-field="body"><label class="field-label" for="body"><b>*</b>正文：</label><div class="field"><div class="editor-toolbar"><span>HTML</span><span>↶</span><span>↷</span><b>B</b><i>I</i><u>U</u><span>A</span><span>≡</span><span>☷</span><span>🔗</span><span class="toolbar-select">段落⌄</span><span class="toolbar-select">微软雅黑⌄</span><span class="toolbar-select">14px⌄</span></div><textarea id="body" rows="9" placeholder="请输入公告正文"></textarea><div class="error" id="body-error"></div></div></div>
+          <div class="form-row"><div class="field-label">上传文件：</div><div class="field"><label class="upload-button" for="attachment">上传文件</label><input type="file" id="attachment" hidden accept=".doc,.docx,.xls,.xlsx,.pdf"><span class="helper inline">支持 .doc .xls .pdf等；单个文件大小不超过10MB</span><div id="attachment-name" class="helper"></div></div></div>
+        </div>
+      </section>
+      <footer class="actionbar"><span class="local-save-note" id="local-save-note"></span><button type="button" class="text-button" id="cancel">取消</button><button type="button" id="preview">预览</button><button type="button" id="app-preview">App预览</button><button type="button" id="save">保存</button><button type="button" class="primary" id="submit">保存并提交</button></footer>
+    </form>
+  </main>
+  <div class="floating-tools"><span>◷</span>事件<span>◷</span>咨询<span>☰</span></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="modal"><div class="modal-head"><h3 id="modal-title"></h3><button id="modal-close" aria-label="关闭">×</button></div><div id="modal-content" class="modal-content"></div><div id="modal-actions" class="modal-actions"></div></dialog>
+  <script>
+/**
+ * 公告定向的模拟数据和纯函数。所有标识均为演示数据，不调用真实接口。
+ * 同一维度内 OR，启用的维度间 AND；商家在每个维度拥有任一命中商品即可，
+ * 不要求同一商品同时满足全部维度。
+ */
+const categories = [
+  { id: 'cat_ticket', name: '景点门票', children: [
+    { id: 'cat_ticket_themepark', name: '主题乐园' },
+    { id: 'cat_ticket_scenic', name: '自然景观' },
+    { id: 'cat_ticket_landmark', name: '城市地标' },
+    { id: 'cat_ticket_museum', name: '博物馆 / 展馆' },
+    { id: 'cat_ticket_show', name: '演出 / 赛事' },
+    { id: 'cat_ticket_zoo', name: '动物园 / 海洋馆' }
+  ] },
+  { id: 'cat_daytour', name: '一日游', children: [
+    { id: 'cat_daytour_city', name: '城市一日游' },
+    { id: 'cat_daytour_outdoor', name: '户外一日游' },
+    { id: 'cat_daytour_private', name: '私家一日游' }
+  ] },
+  { id: 'cat_transport', name: '交通接驳', children: [
+    { id: 'cat_transport_airport', name: '接送机' },
+    { id: 'cat_transport_charter', name: '当地包车' },
+    { id: 'cat_transport_bus', name: '观光巴士' }
+  ] },
+  { id: 'cat_service', name: '旅行服务', children: [
+    { id: 'cat_service_guide', name: '导游 / 讲解' },
+    { id: 'cat_service_wifi', name: 'Wi-Fi / 电话卡' },
+    { id: 'cat_service_luggage', name: '行李寄存' }
+  ] },
+  { id: 'cat_food', name: '餐饮美食', children: [
+    { id: 'cat_food_meal', name: '特色餐饮' },
+    { id: 'cat_food_buffet', name: '自助餐' },
+    { id: 'cat_food_cruise', name: '游船餐饮' }
+  ] },
+  { id: 'cat_experience', name: '当地体验', children: [
+    { id: 'cat_experience_culture', name: '文化体验' },
+    { id: 'cat_experience_sports', name: '户外运动' },
+    { id: 'cat_experience_spa', name: '温泉 / SPA' }
+  ] },
+  { id: 'cat_citypass', name: '城市通票' }
+];
+
+const destinations = [
+  { id: 'dest_asia', name: '亚洲', children: [
+    { id: 'dest_china', name: '中国大陆', children: [
+      { id: 'dest_jiangsu', name: '江苏' },
+      { id: 'dest_shanghai', name: '上海' },
+      { id: 'dest_zhejiang', name: '浙江' },
+      { id: 'dest_beijing', name: '北京' },
+      { id: 'dest_guangdong', name: '广东' },
+      { id: 'dest_anhui', name: '安徽' },
+      { id: 'dest_hainan', name: '海南' },
+      { id: 'dest_yunnan', name: '云南' }
+    ] },
+    { id: 'dest_japan', name: '日本' },
+    { id: 'dest_korea', name: '韩国' },
+    { id: 'dest_thailand', name: '泰国' },
+    { id: 'dest_singapore', name: '新加坡' },
+    { id: 'dest_malaysia', name: '马来西亚' }
+  ] },
+  { id: 'dest_europe', name: '欧洲', children: [
+    { id: 'dest_france', name: '法国' },
+    { id: 'dest_italy', name: '意大利' },
+    { id: 'dest_uk', name: '英国' }
+  ] },
+  { id: 'dest_north_america', name: '北美洲', children: [
+    { id: 'dest_usa', name: '美国' },
+    { id: 'dest_canada', name: '加拿大' }
+  ] },
+  { id: 'dest_south_america', name: '南美洲', children: [
+    { id: 'dest_brazil', name: '巴西' },
+    { id: 'dest_argentina', name: '阿根廷' }
+  ] },
+  { id: 'dest_oceania', name: '大洋洲', children: [
+    { id: 'dest_australia', name: '澳大利亚' },
+    { id: 'dest_new_zealand', name: '新西兰' }
+  ] },
+  { id: 'dest_africa', name: '非洲', children: [
+    { id: 'dest_south_africa', name: '南非' },
+    { id: 'dest_egypt', name: '埃及' }
+  ] }
+];
+
+const pois = [
+  { id: '100001', name: '上海迪士尼度假区', region: '上海 / 浦东新区', destinationId: 'dest_shanghai', categoryId: 'cat_ticket_themepark' },
+  { id: '100002', name: '上海海昌海洋公园', region: '上海 / 浦东新区', destinationId: 'dest_shanghai', categoryId: 'cat_ticket_zoo' },
+  { id: '100003', name: '东方明珠广播电视塔', region: '上海 / 浦东新区', destinationId: 'dest_shanghai', categoryId: 'cat_ticket_landmark' },
+  { id: '100004', name: '上海野生动物园', region: '上海 / 浦东新区', destinationId: 'dest_shanghai', categoryId: 'cat_ticket_zoo' },
+  { id: '100005', name: '上海欢乐谷', region: '上海 / 松江区', destinationId: 'dest_shanghai', categoryId: 'cat_ticket_themepark' },
+  { id: '100006', name: '上海博物馆', region: '上海 / 黄浦区', destinationId: 'dest_shanghai', categoryId: 'cat_ticket_museum' },
+  { id: '100007', name: '拙政园', region: '江苏 / 苏州 / 姑苏区', destinationId: 'dest_jiangsu', categoryId: 'cat_ticket_scenic' },
+  { id: '100008', name: '苏州博物馆', region: '江苏 / 苏州 / 姑苏区', destinationId: 'dest_jiangsu', categoryId: 'cat_ticket_museum' },
+  { id: '100009', name: '杭州西湖', region: '浙江 / 杭州 / 西湖区', destinationId: 'dest_zhejiang', categoryId: 'cat_ticket_scenic' },
+  { id: '100010', name: '北京环球度假区', region: '北京 / 通州区', destinationId: 'dest_beijing', categoryId: 'cat_ticket_themepark' },
+  { id: '100011', name: '东京迪士尼乐园', region: '日本 / 千叶县 / 浦安市', destinationId: 'dest_japan', categoryId: 'cat_ticket_themepark' },
+  { id: '100012', name: '日本环球影城', region: '日本 / 大阪府 / 大阪', destinationId: 'dest_japan', categoryId: 'cat_ticket_themepark' },
+  { id: '100013', name: '巴黎迪士尼乐园', region: '法国 / 法兰西岛 / 巴黎', destinationId: 'dest_france', categoryId: 'cat_ticket_themepark' },
+  { id: '100014', name: '埃菲尔铁塔', region: '法国 / 法兰西岛 / 巴黎', destinationId: 'dest_france', categoryId: 'cat_ticket_landmark' },
+  { id: '100015', name: '加州迪士尼乐园', region: '美国 / 加利福尼亚州 / 阿纳海姆', destinationId: 'dest_usa', categoryId: 'cat_ticket_themepark' }
+];
+
+const businesses = [
+  { id: 'car', name: '用车(999)' }, { id: 'charter', name: '包车游(999)' },
+  { id: 'leader', name: '微领队(999)' }, { id: 'premium', name: '高端游(999)' },
+  { id: 'rental', name: '租车(999)' }, { id: 'online', name: '在线购(999)' },
+  { id: 'procurement', name: '国旅直采(999)' }, { id: 'group', name: '跟团游&私家团(999)' },
+  { id: 'cruise', name: '邮轮(999)' }, { id: 'study', name: '游学(999)' },
+  { id: 'theme', name: '主题游(999)' }, { id: 'custom', name: '定制游(999)' },
+  { id: 'activity', name: '景点玩乐(999)' }, { id: 'instore', name: '到店购(999)' },
+  { id: 'visa', name: '签证(999)' }, { id: 'advisor', name: '全球旅顾(999)' }
+];
+
+const identities = [
+  { id: 'ground_self', name: '地面自营' }, { id: 'agency', name: '代理' },
+  { id: 'retail', name: '零售' }, { id: 'oem', name: 'OEM' },
+  { id: 'resource', name: '度假资源' }, { id: 'self_sale', name: '自研自售' },
+  { id: 'joint', name: '联合发团' }, { id: 'ground_agency', name: '地面代理' },
+  { id: 'ground_retail', name: '地面零售' }
+];
+
+const merchants = [
+  { id: 'M10001', name: '上海欢乐旅行社（模拟）', businessIds: ['activity'], identityIds: ['agency'], products: [
+    { categoryId: 'cat_ticket_themepark', destinationId: 'dest_shanghai', poiId: '100001' },
+    { categoryId: 'cat_ticket_landmark', destinationId: 'dest_shanghai', poiId: '100003' },
+    { categoryId: 'cat_citypass', destinationId: 'dest_shanghai', poiId: null }
+  ] },
+  { id: 'M10002', name: '苏杭慢游供应商（模拟）', businessIds: ['activity'], identityIds: ['ground_self'], products: [
+    { categoryId: 'cat_ticket_scenic', destinationId: 'dest_jiangsu', poiId: '100007' },
+    { categoryId: 'cat_daytour_city', destinationId: 'dest_zhejiang', poiId: '100009' }
+  ] },
+  { id: 'M10003', name: '日本乐园旅行社（模拟）', businessIds: ['activity'], identityIds: ['retail'], products: [
+    { categoryId: 'cat_ticket_themepark', destinationId: 'dest_japan', poiId: '100011' },
+    { categoryId: 'cat_ticket_themepark', destinationId: 'dest_japan', poiId: '100012' }
+  ] }
+];
+
+/** path 包含根到自身，level 从 1 开始；不会修改原树。 */
+function flattenTree(tree) {
+  const result = [];
+  const visit = (nodes, parentId = null, path = []) => {
+    for (const node of nodes || []) {
+      const nextPath = [...path, node];
+      result.push({ ...node, level: nextPath.length, parentId, path: nextPath });
+      visit(node.children, node.id, nextPath);
+    }
+  };
+  visit(tree);
+  return result;
+}
+
+const categoryMap = new Map(flattenTree(categories).map(node => [node.id, node]));
+const destinationMap = new Map(flattenTree(destinations).map(node => [node.id, node]));
+const poiMap = new Map(pois.map(poi => [poi.id, poi]));
+const businessMap = new Map(businesses.map(business => [business.id, business]));
+const identityMap = new Map(identities.map(identity => [identity.id, identity]));
+const unique = values => [...new Set(Array.isArray(values) ? values : [])];
+const knownIds = (values, map) => unique(values).filter(id => map.has(id));
+const supplierIdsFrom = values => unique((Array.isArray(values) ? values : String(values || '').split(/[\s,，]+/))
+  .map(value => String(value).trim()).filter(Boolean));
+
+const isCategoryLeaf = node => !node.children?.length;
+const categoryLeafIdsFor = id => {
+  const node = categoryMap.get(id);
+  if (!node) return [];
+  return isCategoryLeaf(node) ? [id] : flattenTree([node]).filter(isCategoryLeaf).map(leaf => leaf.id);
+};
+
+/** 兼容旧草稿的一级选项；所有返回值均是实际可推送的叶子品类。 */
+function normalizeCategorySelection(ids) {
+  return unique(unique(ids).flatMap(categoryLeafIdsFor));
+}
+
+/** 一级勾选全选其叶子，取消一级移除其叶子；二级及独立一级叶子单选。 */
+function toggleCategorySelection(ids, id, checked) {
+  const selected = new Set(normalizeCategorySelection(ids));
+  for (const leafId of categoryLeafIdsFor(id)) {
+    if (checked) selected.add(leafId);
+    else selected.delete(leafId);
+  }
+  return [...selected];
+}
+
+/** 供复选框回显全选 / 半选；count 与 total 都按可选叶子计算。 */
+function categorySelectionStatus(ids, id) {
+  const selected = new Set(normalizeCategorySelection(ids));
+  const leaves = categoryLeafIdsFor(id);
+  const count = leaves.filter(leafId => selected.has(leafId)).length;
+  const total = leaves.length;
+  return { checked: total > 0 && count === total, indeterminate: count > 0 && count < total, count, total };
+}
+
+/** 旧版四层目的地缓存折算到现在可选的中国大陆省份或海外国家。 */
+const legacyDestinationIds = {
+  dest_suzhou: 'dest_jiangsu', dest_nanjing: 'dest_jiangsu',
+  dest_wuxi: 'dest_jiangsu', dest_changzhou: 'dest_jiangsu',
+  dest_shanghai_city: 'dest_shanghai',
+  dest_hangzhou: 'dest_zhejiang', dest_ningbo: 'dest_zhejiang', dest_huzhou: 'dest_zhejiang',
+  dest_beijing_city: 'dest_beijing',
+  dest_guangzhou: 'dest_guangdong', dest_shenzhen: 'dest_guangdong',
+  dest_tokyo_prefecture: 'dest_japan', dest_tokyo: 'dest_japan',
+  dest_osaka_prefecture: 'dest_japan', dest_osaka: 'dest_japan',
+  dest_chiba_prefecture: 'dest_japan', dest_urayasu: 'dest_japan',
+  dest_seoul_province: 'dest_korea', dest_seoul: 'dest_korea',
+  dest_bangkok_province: 'dest_thailand', dest_bangkok: 'dest_thailand',
+  dest_ile_de_france: 'dest_france', dest_paris: 'dest_france',
+  dest_lazio: 'dest_italy', dest_rome: 'dest_italy',
+  dest_england: 'dest_uk', dest_london: 'dest_uk',
+  dest_california: 'dest_usa', dest_los_angeles: 'dest_usa', dest_anaheim: 'dest_usa',
+  dest_rio_state: 'dest_brazil', dest_rio: 'dest_brazil',
+  dest_nsw: 'dest_australia', dest_sydney: 'dest_australia',
+  dest_western_cape: 'dest_south_africa', dest_cape_town: 'dest_south_africa'
+};
+
+function normalizeDestinationSelection(ids) {
+  return unique(unique(ids).map(id => legacyDestinationIds[id] || id).filter(id => destinationMap.has(id)));
+}
+
+function isTargetingVisible(audience, businessIds) {
+  const ids = unique(businessIds);
+  return audience === 'type' && ids.length === 1 && ids[0] === 'activity';
+}
+
+/**
+ * selectedIds / leafIds 只保留实际叶子品类；勾选一级有二级时先展开成二级叶子。
+ * firstLevelIds 用于落表与候选召回，不能直接用于最终品类限制。
+ * explicitFirstLevelIds 只包含自身即叶子的一级品类。
+ * 隐藏时仅从提交快照中排除，调用方草稿不被清空。
+ */
+function buildPayload(state) {
+  const audience = state.audience || 'all';
+  const businessIds = audience === 'type' ? knownIds(state.businessIds, businessMap) : [];
+  const identityIds = audience === 'type' ? knownIds(state.identityIds, identityMap) : [];
+  const enabled = isTargetingVisible(audience, state.businessIds);
+  const selectedIds = enabled ? normalizeCategorySelection(state.categoryIds) : [];
+  const firstLevelIds = unique(selectedIds.map(id => categoryMap.get(id).path[0].id));
+  const explicitFirstLevelIds = selectedIds.filter(id => categoryMap.get(id).level === 1);
+  const secondLevelIds = selectedIds.filter(id => categoryMap.get(id).level === 2);
+  return {
+    audience,
+    businessIds,
+    identityIds,
+    supplierIds: audience === 'ids' ? supplierIdsFrom(state.supplierIds) : [],
+    title: String(state.title || ''),
+    body: String(state.body || ''),
+    startDate: state.startDate || '',
+    endDate: state.endDate || '',
+    mustRead: Boolean(state.mustRead),
+    tag: state.tag || '',
+    syncHall: Boolean(state.syncHall),
+    status: state.status || '未提交',
+    targeting: {
+      enabled,
+      category: { selectedIds, leafIds: [...selectedIds], firstLevelIds, explicitFirstLevelIds, secondLevelIds },
+      destinationIds: enabled ? normalizeDestinationSelection(state.destinationIds) : [],
+      poiIds: enabled ? knownIds(state.poiIds, poiMap) : [],
+      relation: 'AND'
+    }
+  };
+}
+
+function intersects(left, right) {
+  const set = new Set(right || []);
+  return (left || []).some(value => set.has(value));
+}
+
+function check(label, pass, detail) {
+  return { label, pass: Boolean(pass), detail };
+}
+
+/** 按商家属性集合匹配；各维度可以由不同商品分别命中。 */
+function matchMerchant(payload, merchant) {
+  const checks = [];
+  const products = Array.isArray(merchant.products) ? merchant.products : [];
+  if (payload.audience === 'type') {
+    checks.push(check('受众业务线', intersects(payload.businessIds, merchant.businessIds),
+      (merchant.businessIds || []).map(id => businessMap.get(id)?.name || id).join('、') || '无业务线'));
+    checks.push(check('供应商身份', !payload.identityIds.length || intersects(payload.identityIds, merchant.identityIds),
+      !payload.identityIds.length ? '未配置，不限身份' : (merchant.identityIds || []).map(id => identityMap.get(id)?.name || id).join('、') || '无供应商身份'));
+  } else if (payload.audience === 'ids') {
+    checks.push(check('供应商 ID', payload.supplierIds.includes(merchant.id), merchant.id));
+  } else if (payload.audience === 'staff') {
+    checks.push(check('受众范围', Boolean(merchant.isInternal), '仅携程内部员工'));
+  } else if (payload.audience === 'distributor') {
+    checks.push(check('受众范围', Boolean(merchant.isPiaovip), '仅 piaovip 分销商'));
+  } else if (payload.audience === 'all') {
+    checks.push(check('受众范围', true, '下发至全部供应商'));
+  } else {
+    checks.push(check('受众范围', false, '当前受众类型不支持模拟匹配'));
+  }
+
+  const targeting = payload.targeting;
+  if (targeting?.enabled) {
+    const selectedCategoryIds = normalizeCategorySelection(targeting.category.selectedIds);
+    const categoryPass = !selectedCategoryIds.length || products.some(product => selectedCategoryIds.includes(product.categoryId));
+    checks.push(check('按品类推送', categoryPass,
+      !selectedCategoryIds.length ? '未配置，不限品类' : selectedCategoryIds.map(id => categoryMap.get(id)?.name || id).join('、')));
+
+    const destinationIds = normalizeDestinationSelection(targeting.destinationIds);
+    const destinationPass = !destinationIds.length || products.some(product => {
+      const node = destinationMap.get(legacyDestinationIds[product.destinationId] || product.destinationId);
+      return node && destinationIds.some(id => node.path.some(ancestor => ancestor.id === id));
+    });
+    checks.push(check('按目的地推送', destinationPass,
+      !destinationIds.length ? '未配置，不限目的地' : destinationIds.map(id => destinationMap.get(id)?.name || id).join('、')));
+
+    const poiIds = targeting.poiIds || [];
+    const poiPass = !poiIds.length || products.some(product => poiIds.includes(product.poiId));
+    checks.push(check('按POI推送', poiPass,
+      !poiIds.length ? '未配置，不限 POI' : poiIds.map(id => poiMap.get(id)?.name || id).join('、')));
+  }
+  return { matches: checks.every(item => item.pass), checks };
+}
+
+
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORAGE = 'announcement-targeting-prototype-v1';
+const categoryNodes = flattenTree(categories), destinationNodes = flattenTree(destinations);
+const catById = new Map(categoryNodes.map(n=>[n.id,n])), destById = new Map(destinationNodes.map(n=>[n.id,n]));
+const poiById = new Map(pois.map(n=>[n.id,n]));
+const fresh = () => ({audience:'all',businessIds:[],identityIds:[],categoryIds:[],destinationIds:[],poiIds:[],startDate:'',endDate:'',title:'',body:'',mustRead:false,tag:'',syncHall:false,supplierIds:'',status:'未提交'});
+let state = fresh(), lastSaved = null, openPicker = null, categoryActive = categories[0].id, destinationPath = [], poiRequest = 0, poiTimer, toastTimer, demoNetwork = 'normal', dirty = false, suppressPoiFocus = false;
+try{const saved=JSON.parse(localStorage.getItem(STORAGE));if(saved?.state){state={...fresh(),...saved.state};state.categoryIds=normalizeCategorySelection(state.categoryIds);state.destinationIds=normalizeDestinationSelection(state.destinationIds);lastSaved=buildPayload(state);}}catch{}
+const pathText = node => (node?.path || []).map(n=>n.name).join(' / ');
+const nodeName = (nodes,id) => nodes.find(n=>n.id===id)?.name || id;
+const isVisible = () => isTargetingVisible(state.audience,state.businessIds);
+
+const navLabels = ['产品管理','资源管理','结算管理','产品定价','订单管理','采购管理','景点信息','营销管理','分销管理','渠道中台','多语言管理','配置管理','供应商管理','景点玩乐业务工作台','团队游业务工作台','旅游学院','社会化服务平台','线下设备管理','普通案例管理','投诉管理','质量管理','平台规则'];
+const navIcons = ['▦','⚙','▣','♧','▤','¥','✥','▧','◆','◆','▥','⚙','▣','✥','✥','▣','▣','▣','▣','▣','▧','▣'];
+$('platform-nav').innerHTML=navLabels.map((n,i)=>`<div class="nav-item"><span class="nav-icon">${navIcons[i]}</span><span>${n}</span><span class="nav-arrow">›</span></div>`).join('');
+$('businesses').innerHTML=businesses.map(n=>`<label><input type="checkbox" value="${esc(n.id)}">${esc(n.name)}</label>`).join('');
+$('identities').innerHTML=identities.map(n=>`<label><input type="checkbox" value="${esc(n.id)}">${esc(n.name)}</label>`).join('');
+
+function toast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3200);}
+function changed(){dirty=true;state.status='未提交';$('status-text').textContent=state.status;$('local-save-note').textContent='';}
+function toggleArray(key,id,checked){const values=new Set(state[key]);checked?values.add(id):values.delete(id);state[key]=[...values];changed();}
+function clearErrors(){document.querySelectorAll('.error').forEach(n=>n.textContent='');document.querySelectorAll('.invalid').forEach(n=>n.classList.remove('invalid'));}
+
+function renderBase(){
+  state.categoryIds=normalizeCategorySelection(state.categoryIds);state.destinationIds=normalizeDestinationSelection(state.destinationIds);
+  $('audience').value=state.audience;
+  ['startDate','endDate','title','body','tag','supplierIds'].forEach(key=>{const id={startDate:'start-date',endDate:'end-date',supplierIds:'supplier-ids'}[key]||key;$(id).value=state[key]||'';});
+  document.querySelectorAll('#businesses input').forEach(n=>n.checked=state.businessIds.includes(n.value));
+  document.querySelectorAll('#identities input').forEach(n=>n.checked=state.identityIds.includes(n.value));
+  document.querySelector(`input[name=mustRead][value=${state.mustRead?'yes':'no'}]`).checked=true;
+  $('status-text').textContent=state.status||'未提交';
+  renderVisibility();renderSelections();
+}
+function renderVisibility(){
+  $('type-fields').hidden=state.audience!=='type';$('supplier-ids-row').hidden=state.audience!=='ids';
+  const visible=isVisible();$('targeting-fields').hidden=!visible;
+  if(!visible){closePickers(false);poiRequest++;clearTimeout(poiTimer);}
+}
+function setTrigger(kind,count){const el=$(kind+'-trigger');el.querySelector('span').textContent=count?`已选择 ${count} 项`:`请选择商品${kind==='category'?'品类':'目的地'}（可多选）`;el.querySelector('span').className=count?'':'placeholder';}
+function renderTags(kind,ids,label){$(kind+'-tags').innerHTML=ids.map(id=>`<span class="selected-tag" title="${esc(label(id))}">${esc(label(id))}<button type="button" data-remove="${kind}" data-id="${esc(id)}" aria-label="移除${esc(label(id))}">×</button></span>`).join('');}
+function renderSelections(){
+  setTrigger('category',state.categoryIds.length);setTrigger('destination',state.destinationIds.length);
+  renderTags('category',state.categoryIds,id=>pathText(catById.get(id)));
+  renderTags('destination',state.destinationIds,id=>pathText(destById.get(id)));
+  renderTags('poi',state.poiIds,id=>poiById.get(id)?.name||id);
+  $('poi-count').textContent=`已选 ${state.poiIds.length} 个POI`;
+  const active=[];if(state.categoryIds.length)active.push(`品类 ${state.categoryIds.length} 项`);if(state.destinationIds.length)active.push(`目的地 ${state.destinationIds.length} 项`);if(state.poiIds.length)active.push(`POI ${state.poiIds.length} 项`);
+  $('target-summary-title').textContent=active.length?`推送范围：${active.join(' + ')}`:'当前不限制品类、目的地和POI';
+  $('target-summary-detail').textContent=active.length?'商家需同时满足已配置的维度；同一维度内命中任一选项即可。':'公告向所选业务线及供应商身份的商家展示。';
+}
+function closePickers(focus=false){const last=openPicker;['category','destination','poi'].forEach(kind=>{$(kind+'-panel').hidden=true;$(kind==='poi'?'poi-search':kind+'-trigger').setAttribute('aria-expanded','false');});openPicker=null;if(focus&&last){suppressPoiFocus=last==='poi';$(last==='poi'?'poi-search':last+'-trigger').focus();suppressPoiFocus=false;}}
+function positionPanel(kind){const panel=$(kind+'-panel');panel.classList.remove('upward');const r=panel.getBoundingClientRect(),trigger=$(kind+'-picker').getBoundingClientRect();if(r.bottom>window.innerHeight-62&&trigger.top>r.height+76)panel.classList.add('upward');}
+function open(kind){if(!isVisible())return;if(openPicker===kind&&kind!=='poi'){closePickers();return;}closePickers();openPicker=kind;$(kind+'-panel').hidden=false;$(kind==='poi'?'poi-search':kind+'-trigger').setAttribute('aria-expanded','true');if(kind==='category')renderCategory();if(kind==='destination')renderDestination();if(kind==='poi')searchPois();positionPanel(kind);}
+
+function categoryRow(node,search=false){
+  const status=categorySelectionStatus(state.categoryIds,node.id),branch=Boolean(node.children?.length);
+  const extra=search?`<small class="search-path">${esc(pathText(node))}</small>`:branch&&status.count?`<small class="search-path">已选 ${status.count} / ${status.total}</small>`:'';
+  return `<div class="tree-item ${categoryActive===node.id&&!search?'active':''}"><input type="checkbox" data-category-id="${esc(node.id)}" aria-label="${esc(node.name)}" aria-checked="${status.indeterminate?'mixed':status.checked?'true':'false'}" ${status.checked?'checked':''}><button type="button" data-category-open="${esc(node.id)}"><span>${esc(node.name)}${extra}</span>${branch?'<span class="tree-arrow">›</span>':''}</button></div>`;
+}
+function applyCategoryCheckboxStates(){
+  $('category-columns').querySelectorAll('[data-category-id]').forEach(input=>{const status=categorySelectionStatus(state.categoryIds,input.dataset.categoryId);input.checked=status.checked;input.indeterminate=status.indeterminate;input.setAttribute('aria-checked',status.indeterminate?'mixed':status.checked?'true':'false');});
+}
+function renderCategory(){
+  const query=$('category-search').value.trim().toLowerCase();
+  if(query){const found=categoryNodes.filter(n=>pathText(n).toLowerCase().includes(query));$('category-columns').innerHTML=`<div class="tree-search-results">${found.length?found.map(n=>categoryRow(n,true)).join(''):'<div class="empty-state">未找到相关品类</div>'}</div>`;}
+  else{const parent=catById.get(categoryActive)||catById.get(categories[0].id);$('category-columns').innerHTML=`<div class="tree-column"><div class="column-title">一级品类</div>${categories.map(n=>categoryRow(catById.get(n.id))).join('')}</div><div class="tree-column"><div class="column-title">${parent.children?.length?'二级品类':'叶子品类'} · ${esc(parent.name)}</div>${parent.children?.length?parent.children.map(n=>categoryRow(catById.get(n.id))).join(''):'<div class="tree-placeholder">该品类无二级分类<br>可直接勾选一级品类</div>'}</div>`;}
+  applyCategoryCheckboxStates();
+}
+function selectCategory(id,checked){
+  const node=catById.get(id);if(!node)return;
+  state.categoryIds=toggleCategorySelection(state.categoryIds,id,checked);
+  if(node.level===1&&node.children?.length&&!$('category-search').value.trim())categoryActive=id;
+  changed();renderCategory();renderSelections();
+  $('category-columns').querySelector(`[data-category-id="${id}"]`)?.focus({preventScroll:true});
+}
+
+function destinationRow(node,level){return `<div class="tree-item ${destinationPath[level]===node.id?'active':''}"><input type="checkbox" data-destination-id="${esc(node.id)}" aria-label="${esc(node.name)}" ${state.destinationIds.includes(node.id)?'checked':''}><button type="button" data-destination-open="${esc(node.id)}"><span>${esc(node.name)}</span>${node.children?.length?'<span class="tree-arrow">›</span>':''}</button></div>`;}
+function renderDestination(){
+  const query=$('destination-search').value.trim().toLowerCase();
+  if(query){const found=destinationNodes.filter(n=>pathText(n).toLowerCase().includes(query));$('destination-columns').innerHTML=`<div class="tree-search-results">${found.length?found.map(n=>`<div class="tree-item"><input type="checkbox" data-destination-id="${esc(n.id)}" aria-label="${esc(n.name)}" ${state.destinationIds.includes(n.id)?'checked':''}><button type="button" data-destination-open="${esc(n.id)}"><span>${esc(n.name)}<small class="search-path">${esc(pathText(n))}</small></span></button></div>`).join(''):'<div class="empty-state">未找到相关目的地</div>'}</div>`;return;}
+  const titles=['洲','国家','省份'];let nodes=destinations;const columns=[];
+  const maxColumns=destinationPath[1]==='dest_china'?3:2;
+  for(let level=0;level<maxColumns;level++){columns.push(`<div class="tree-column"><div class="column-title">${titles[level]}</div>${nodes?.length?nodes.map(n=>destinationRow(destById.get(n.id),level)).join(''):`<div class="tree-placeholder">${level?'请先选择洲名称':'暂无数据'}</div>`}</div>`);const active=nodes?.find(n=>n.id===destinationPath[level]);nodes=active?.children||[];}
+  $('destination-columns').innerHTML=columns.join('');
+}
+function exploreDestination(id){const node=destById.get(id);if(!node)return;destinationPath=node.path.map(n=>n.id);$('destination-search').value='';renderDestination();}
+
+function poiResultRows(results){return results.map(p=>`<label class="poi-result"><input type="checkbox" data-poi-id="${esc(p.id)}" aria-label="${esc(p.name)}" ${state.poiIds.includes(p.id)?'checked':''}><span><strong>${esc(p.name)}</strong><small>${esc(p.region)} · POI ID：${esc(p.id)}</small></span></label>`).join('');}
+function searchPois(){
+  clearTimeout(poiTimer);const request=++poiRequest,query=$('poi-search').value.trim().toLowerCase();$('poi-clear-query').hidden=!query;
+  if(!query){$('poi-result-label').textContent='搜索POI';$('poi-results').innerHTML='<div class="empty-state">输入名称、地区或ID开始搜索<br><small>例如：上海、迪士尼、西湖</small></div>';return;}
+  $('poi-result-label').textContent=`搜索“${$('poi-search').value.trim()}”`;$('poi-results').innerHTML='<div class="empty-state"><span class="loading-dot"></span>正在搜索POI…</div>';
+  poiTimer=setTimeout(()=>{
+    if(request!==poiRequest||!isVisible())return;
+    if(demoNetwork==='fail'){$('poi-results').innerHTML='<div class="empty-state">POI搜索失败，请稍后重试<br><button type="button" id="poi-retry">重试</button></div>';return;}
+    const results=demoNetwork==='empty'?[]:pois.filter(p=>[p.name,p.region,p.id,p.keywords?.join?.(' ')||p.keywords||'',p.pinyin||''].join(' ').toLowerCase().includes(query));
+    $('poi-result-label').textContent=`“${$('poi-search').value.trim()}” · ${results.length} 个结果`;
+    $('poi-results').innerHTML=results.length?poiResultRows(results):'<div class="empty-state">未找到相关POI<br><small>试试更短的名称、地区或POI ID</small></div>';positionPanel('poi');
+  },320);
+}
+
+function error(id,message,input){$(id).textContent=message;if(input)$(input).classList.add('invalid');}
+function validate(){clearErrors();let valid=true;
+  if(!state.startDate||!state.endDate){error('dates-error','请选择完整的公告有效期');valid=false;}else if(state.endDate<state.startDate){error('dates-error','结束日期不能早于开始日期');valid=false;}
+  if(state.audience==='type'&&!state.businessIds.length){error('business-error','请选择至少一条受众业务线');valid=false;}
+  if(state.audience==='type'&&!state.identityIds.length){error('identity-error','请选择至少一种供应商身份');valid=false;}
+  if(state.audience==='ids'&&!state.supplierIds.trim()){error('ids-error','请输入供应商ID','supplier-ids');valid=false;}
+  if(!state.title.trim()){error('title-error','请输入公告标题','title');valid=false;}
+  if(!state.body.trim()){error('body-error','请输入公告正文','body');valid=false;}
+  if(!valid){document.querySelector('.error:not(:empty)')?.closest('.form-row')?.scrollIntoView({behavior:'smooth',block:'center'});toast('请补充必填信息');}return valid;
+}
+function persist(submitted=false){
+  const next={...state,status:submitted?'已提交（模拟）':'草稿（模拟）'};
+  const payload=buildPayload(next);payload.supplierIds=next.audience==='ids'?next.supplierIds.split(/[,，\s]+/).filter(Boolean):[];
+  try{localStorage.setItem(STORAGE,JSON.stringify({state:next,payload}));}catch{toast('浏览器无法保存，请检查本地存储设置');return false;}
+  state=next;lastSaved=payload;dirty=false;$('status-text').textContent=state.status;$('local-save-note').textContent='已保存至当前浏览器';toast(submitted?'已完成模拟提交，可在“查看保存数据”中检查':'草稿已保存至当前浏览器');return true;
+}
+let modalReturnFocus;
+function modal(title,html,actions=[{label:'关闭',primary:true,action:()=>{$('modal').close();}}]){
+  closePickers();modalReturnFocus=document.activeElement;$('modal-title').textContent=title;$('modal-content').innerHTML=html;$('modal-actions').innerHTML='';
+  actions.forEach(action=>{const button=document.createElement('button');button.type='button';button.textContent=action.label;if(action.primary)button.className='primary';button.addEventListener('click',action.action);$('modal-actions').append(button);});
+  if(!$('modal').open)$('modal').showModal();
+}
+$('modal-close').onclick=()=>$('modal').close();$('modal').addEventListener('close',()=>modalReturnFocus?.focus());
+function scopeDescription(){const p=buildPayload(state);if(!p.targeting.enabled)return '当前受众下不启用品类、目的地、POI限制。';const rows=[];if(state.categoryIds.length)rows.push(`品类：${state.categoryIds.map(id=>pathText(catById.get(id))).join('、')}`);if(state.destinationIds.length)rows.push(`目的地：${state.destinationIds.map(id=>pathText(destById.get(id))).join('、')}`);if(state.poiIds.length)rows.push(`POI：${state.poiIds.map(id=>poiById.get(id)?.name||id).join('、')}`);return rows.length?rows.join('；')+'。已配置维度均需命中。':'品类、目的地、POI均不限。';}
+function preview(phone=false){
+  const article=`<article class="preview-article"><h2>${esc(state.title.trim()||'公告标题预览')}</h2><div class="preview-meta">${esc(state.startDate||'开始日期')} — ${esc(state.endDate||'结束日期')} · ${state.mustRead?'必读公告':'普通公告'}</div><div class="preview-body">${esc(state.body.trim()||'这里将展示公告正文。')}</div></article>`;
+  modal(phone?'App预览（模拟）':'公告预览（模拟）',`<div class="note-box">此预览使用当前未保存的表单内容。<br>${esc(scopeDescription())}</div>${phone?`<div class="phone-frame"><div class="phone-top">9:41　　公告详情</div>${article}</div>`:article}`);
+}
+function loadScenario(filled=false){
+  closePickers();clearErrors();state=fresh();state.audience='type';state.businessIds=['activity'];state.identityIds=identities.map(n=>n.id);state.startDate='2026-12-09';state.endDate='2026-12-31';state.title='景点玩乐商品服务规则更新通知';state.body='各位商家：\n\n为提升游客体验，请及时查看并确认最新的景点玩乐商品服务规则，完善商品信息与服务保障。\n\n感谢您的支持与配合。';
+  if(filled){state.categoryIds=[categories[0].children[0].id];state.destinationIds=[destinations[0].id];state.poiIds=[pois[0].id];}
+  categoryActive=categories[0].id;destinationPath=[];$('category-search').value='';$('destination-search').value='';$('poi-search').value='';$('poi-clear-query').hidden=true;changed();renderBase();window.scrollTo({top:0,behavior:'smooth'});toast(filled?'已加载示例，可继续修改各项配置':'已进入仅景点玩乐配置，三个新字段均可选');
+}
+function savedData(){modal('模拟保存数据',lastSaved?`<div class="note-box">下方为最近一次本地保存结果。当前未保存的修改不在其中；切换到不适用的受众后，三个推送维度将排除。</div><pre>${esc(JSON.stringify(lastSaved,null,2))}</pre>`:'<div class="empty-state">尚无保存记录<br>填写表单后点击“保存”即可查看</div>');}
+function inspect(){
+  if(state.audience!=='type'||!state.businessIds.length||!state.identityIds.length){toast('模拟商家匹配需要选择指定类型、业务线及供应商身份');return;}
+  modal('模拟商家匹配',`<div class="note-box">按当前表单校验商家属性；各配置维度分别匹配商家旗下商品，再取 AND。空维度不限。</div><select class="merchant-select" id="merchant-select" aria-label="选择模拟商家">${merchants.map(m=>`<option value="${esc(m.id)}">${esc(m.name)} · ${esc(m.id)}</option>`).join('')}</select><div id="merchant-output"></div>`);
+  $('merchant-select').onchange=renderMerchant;renderMerchant();
+}
+function renderMerchant(){
+  const merchant=merchants.find(m=>m.id===$('merchant-select').value),result=matchMerchant(buildPayload(state),merchant);
+  $('merchant-output').innerHTML=`<div class="merchant-card"><strong>${esc(merchant.name)}</strong><div class="product-line">业务线：${esc(merchant.businessIds.map(id=>nodeName(businesses,id)).join('、'))}</div><div class="product-line">身份：${esc(merchant.identityIds.map(id=>nodeName(identities,id)).join('、'))}</div>${merchant.products.map(p=>`<div class="product-line">${esc(pathText(catById.get(p.categoryId)))} · ${esc(pathText(destById.get(p.destinationId)))} · ${esc(poiById.get(p.poiId)?.name||p.poiId||'无POI')}</div>`).join('')}</div><div class="merchant-result ${result.matches?'pass':'fail'}">${result.matches?'✓ 该商家可以看到此公告':'× 该商家不会看到此公告'}</div>${result.checks.map(c=>`<div class="match-row"><span class="${c.pass?'pass':'fail'}">${c.pass?'✓':'×'}</span>${esc(c.label)} · ${esc(c.detail)}</div>`).join('')}`;
+}
+function guide(){modal('交互说明与演示控制',`<p>沿用真实公告创建页的布局、受众选项及底部按钮，仅对景点玩乐定向配置作本期改动。</p><table class="guide-table"><tr><th>场景</th><th>交互规则</th></tr><tr><td>字段显隐</td><td>指定类型，且业务线仅景点玩乐时显示三字段。多选业务线或切换受众后隐藏，草稿保留，保存排除。</td></tr><tr><td>品类</td><td>勾选一级默认全选其下二级，支持取消部分二级，一级显示半选短横线。无二级的一级品类可直接选中；始终保存叶子品类及其所属一级ID。</td></tr><tr><td>目的地</td><td>洲 / 国家 / 省份三级；仅中国大陆展开省份，其他国家为叶子。点击名称展开，勾选框独立选择；选父级包含下级，不自动勾选子级。</td></tr><tr><td>POI</td><td>输入关键词搜索，多选、删除、清空。跨关键词保留已选，按POI ID去重。</td></tr><tr><td>推送范围</td><td>空值不限。各已配置维度 AND；每个维度内部 OR。按商家旗下商品分别匹配各维度。</td></tr><tr><td>保存与提交</td><td>保存可存不完整草稿；保存并提交校验有效期、受众、身份和内容后进行模拟提交。刷新回显最近保存状态。</td></tr></table><h4 class="guide-section">模拟POI搜索状态</h4><select id="network-mode" aria-label="模拟POI搜索状态"><option value="normal">正常返回</option><option value="fail">搜索失败</option><option value="empty">空结果</option></select><p class="helper">此控制仅用于演示；恢复正常后重新输入关键词或点重试。所有数据均为虚构数据，真实业务接口尚未联调。</p><p><a href="README.md" target="_blank">打开完整交互说明</a></p>`);$('network-mode').value=demoNetwork;$('network-mode').onchange=e=>demoNetwork=e.target.value;}
+
+$('audience').onchange=e=>{state.audience=e.target.value;changed();clearErrors();renderVisibility();renderSelections();};
+$('businesses').onchange=e=>{if(e.target.matches('input')){toggleArray('businessIds',e.target.value,e.target.checked);clearErrors();renderVisibility();renderSelections();}};
+$('identities').onchange=e=>{if(e.target.matches('input')){toggleArray('identityIds',e.target.value,e.target.checked);clearErrors();}};
+['startDate','endDate','title','body','tag','supplierIds'].forEach(key=>{const id={startDate:'start-date',endDate:'end-date',supplierIds:'supplier-ids'}[key]||key;$(id).addEventListener('input',e=>{state[key]=e.target.value;changed();});});
+document.querySelectorAll('input[name=mustRead]').forEach(n=>n.onchange=()=>{state.mustRead=n.value==='yes';changed();});
+$('category-trigger').onclick=()=>open('category');$('destination-trigger').onclick=()=>open('destination');
+$('category-search').oninput=renderCategory;$('destination-search').oninput=renderDestination;
+$('poi-search').addEventListener('focus',()=>{if(!suppressPoiFocus&&openPicker!=='poi')open('poi');});$('poi-search').addEventListener('click',()=>{if(openPicker!=='poi')open('poi');});$('poi-search').addEventListener('input',()=>{if(openPicker!=='poi')open('poi');else searchPois();});
+$('poi-clear-query').onclick=()=>{$('poi-search').value='';searchPois();$('poi-search').focus();};
+document.addEventListener('change',e=>{const n=e.target;if(n.dataset.categoryId)selectCategory(n.dataset.categoryId,n.checked);if(n.dataset.destinationId){toggleArray('destinationIds',n.dataset.destinationId,n.checked);if(n.checked){const node=destById.get(n.dataset.destinationId);if(node?.level<=2){destinationPath=node.path.map(n=>n.id);renderDestination();$('destination-columns').querySelector(`[data-destination-id="${node.id}"]`)?.focus({preventScroll:true});}}renderSelections();}if(n.dataset.poiId){toggleArray('poiIds',n.dataset.poiId,n.checked);renderSelections();}});
+document.addEventListener('click',e=>{
+  const n=e.target.closest('button');if(!n)return;
+  if(n.dataset.categoryOpen){const node=catById.get(n.dataset.categoryOpen);categoryActive=node.level===1?node.id:node.parentId;$('category-search').value='';renderCategory();}
+  if(n.dataset.destinationOpen)exploreDestination(n.dataset.destinationOpen);
+  if(n.dataset.close)closePickers(true);
+  if(n.dataset.clear){state[`${n.dataset.clear==='destination'?'destination':n.dataset.clear}Ids`]=[];changed();renderSelections();if(n.dataset.clear==='category')renderCategory();if(n.dataset.clear==='destination')renderDestination();if(n.dataset.clear==='poi')searchPois();}
+  if(n.dataset.remove){const key=n.dataset.remove+'Ids';state[key]=state[key].filter(id=>id!==n.dataset.id);changed();renderSelections();if(openPicker==='category')renderCategory();if(openPicker==='destination')renderDestination();if(openPicker==='poi')searchPois();}
+  if(n.id==='poi-retry')searchPois();
+});
+document.addEventListener('pointerdown',e=>{if(openPicker&&!e.target.closest('.picker'))closePickers();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openPicker){e.preventDefault();closePickers(true);}});
+window.addEventListener('resize',()=>{if(openPicker)positionPanel(openPicker);});
+$('announcement-form').onsubmit=e=>e.preventDefault();
+$('scenario').onclick=()=>loadScenario();$('filled-scenario').onclick=()=>loadScenario(true);$('inspect').onclick=inspect;$('saved-data').onclick=savedData;$('guide').onclick=guide;
+$('preview').onclick=()=>preview();$('app-preview').onclick=()=>preview(true);$('save').onclick=()=>{closePickers();persist();};
+$('submit').onclick=()=>{closePickers();if(!validate())return;modal('保存并提交（模拟）',`<p>将保存当前公告并完成模拟提交。</p><div class="note-box">${esc(scopeDescription())}</div><p class="helper">此操作仅写入当前浏览器，不会创建真实公告或向商家发送通知。</p>`,[{label:'取消',action:()=>$('modal').close()},{label:'确认模拟提交',primary:true,action:()=>{if(persist(true))$('modal').close();}}]);};
+$('cancel').onclick=()=>{if(!dirty){toast('当前没有未保存的修改');return;}modal('放弃未保存的修改？','<p>将恢复最近一次保存的草稿；没有保存记录时恢复为新建状态。</p>',[{label:'继续编辑',action:()=>$('modal').close()},{label:'放弃修改',primary:true,action:()=>{try{const saved=JSON.parse(localStorage.getItem(STORAGE));state=saved?.state?{...fresh(),...saved.state}:fresh();}catch{state=fresh();}dirty=false;clearErrors();renderBase();$('modal').close();toast('已恢复最近保存的状态');}}]);};
+$('reset').onclick=()=>modal('重置原型？','<p>清空此原型在当前浏览器的模拟保存记录，恢复默认新建状态。</p>',[{label:'取消',action:()=>$('modal').close()},{label:'重置',primary:true,action:()=>{try{localStorage.removeItem(STORAGE);}catch{}state=fresh();lastSaved=null;dirty=false;demoNetwork='normal';categoryActive=categories[0].id;destinationPath=[];$('category-search').value='';$('destination-search').value='';$('poi-search').value='';$('poi-clear-query').hidden=true;$('attachment').value='';$('attachment-name').textContent='';$('local-save-note').textContent='';clearErrors();renderBase();$('modal').close();window.scrollTo({top:0});toast('已恢复默认新建状态');}}]);
+$('attachment').onchange=e=>{const file=e.target.files[0];if(!file)return;if(file.size>10*1024*1024){e.target.value='';toast('单个文件大小不能超过10MB');return;}$('attachment-name').textContent=`${file.name}（本地演示，未上传）`;toast('已选择本地附件，仅演示文件选择');};
+renderBase();if(lastSaved)$('local-save-note').textContent='已恢复当前浏览器保存的草稿';
+
+</script>
+</body>
+</html>
